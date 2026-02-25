@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saptarshi Mondal — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* base colours switched to a light/beige theme */
+    --bg: #f5f5dc;          /* beige background */
+    --surface: #fafafa;     /* very light surface for sections */
+    --card: #ffffff;        /* white cards */
+    --border: #cccccc;      /* light grey borders */
+    /* accents can stay colourful or shift slightly darker for contrast */
+    --accent: #8b4513;      /* saddle brown for links/logo */
+    --accent2: #c77dff;     /* keep some vibrant purple */
+    --accent3: #ff6b6b;     /* keep red/pink accent */
+    --text: #333333;        /* dark text for readability */
+    --muted: #555555;       /* muted dark grey */
+    --highlight: #ffee99;   /* soft yellow highlight */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127,255,212,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,255,212,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Noise texture overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 10rem 4rem 6rem;
+    overflow: hidden;
+  }
+
+  .hero-blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(127,255,212,0.08) 0%, transparent 70%);
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero-blob2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(199,125,255,0.06) 0%, transparent 70%);
+    bottom: -100px;
+    left: 200px;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.1); }
+  }
+
+  .hero-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  .hero-content { flex: 1; }
+
+  /* ── AVATAR ── */
+  .hero-avatar-wrap {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .hero-avatar {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+
+  /* Spinning dashed ring */
+  .hero-avatar::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px dashed rgba(127,255,212,0.35);
+    animation: spin 18s linear infinite;
+  }
+
+  /* Gradient glow ring */
+  .hero-avatar::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent));
+    animation: spin 6s linear infinite;
+    z-index: -1;
+    opacity: 0.7;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg);
+    position: relative;
+    z-index: 1;
+    display: block;
+  }
+
+  /* Monogram placeholder (shown when no real photo) */
+  .avatar-monogram {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(127,255,212,0.12) 0%, rgba(199,125,255,0.12) 100%);
+    border: 3px solid var(--bg);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background-clip: padding-box;
+    color: transparent;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* reset bg for the element itself */
+    background-color: #16161f;
+  }
+
+  /* We layer it properly using a wrapper */
+  .avatar-bg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--card);
+    border: 3px solid var(--bg);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .avatar-upload-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.7s 0.1s ease both;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name span {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 520px;
+    animation: fadeUp 0.7s 0.2s ease both;
+    margin-bottom: 3rem;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+    margin-bottom: 3rem;
+  }
+
+  .pill {
+    padding: 0.4rem 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn {
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: #5ee8bb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(127,255,212,0.25);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  /* GRID LAYOUTS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(127,255,212,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(127,255,212,0.3);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .card-body {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* Patent link button */
+  .patent-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent3);
+    border: 1px solid rgba(255,107,107,0.3);
+    padding: 0.35rem 0.9rem;
+    border-radius: 3px;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+    background: rgba(255,107,107,0.05);
+  }
+
+  .patent-link-btn:hover {
+    background: rgba(255,107,107,0.12);
+    border-color: rgba(255,107,107,0.6);
+    transform: translateX(3px);
+  }
+
+  .patent-link-btn svg {
+    width: 11px;
+    height: 11px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* TIMELINE for education */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.45rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(127,255,212,0.5);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-score {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    background: rgba(127,255,212,0.08);
+    border: 1px solid rgba(127,255,212,0.2);
+    color: var(--accent);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--text);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .skill-item:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .skill-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* PATENTS - special highlight */
+  .patent-card {
+    border-color: rgba(255,107,107,0.2);
+    background: linear-gradient(135deg, rgba(255,107,107,0.03) 0%, var(--card) 60%);
+  }
+
+  .patent-card .card-tag { color: var(--accent3); }
+  .patent-card .card-tag::before { background: var(--accent3); }
+  .patent-card:hover { border-color: rgba(255,107,107,0.4); }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 600px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    transform: translateX(6px);
+  }
+
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.15rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact-link-val {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: rgba(127,255,212,0.08);
+    border: 1px solid rgba(127,255,212,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  footer span { color: var(--accent); }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner { flex-direction: column-reverse; gap: 2.5rem; }
+    .hero-avatar { width: 150px; height: 150px; }
+    .avatar-initials { font-size: 2.6rem; }
+    .avatar-upload-hint { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero { padding-top: 8rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+
+  <div class="hero-inner">
+    <!-- Text content -->
+    <div class="hero-content">
+      <div class="hero-tag">// Biotechnology Engineer & Researcher</div>
+      <h1 class="hero-name">
+        Saptarshi<span>Mondal</span>
+      </h1>
+      <p class="hero-desc">
+        B.Tech Biotechnology student at LPU with a passion for molecular biology, 
+        biomedical innovation, and entrepreneurship. Published patent holder. 
+        Researcher. Builder.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Molecular Biology</span>
+        <span class="pill">Biomedical Devices</span>
+        <span class="pill">Entrepreneurship</span>
+        <span class="pill">Python & C++</span>
+        <span class="pill">AI in Healthcare</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="#projects" class="btn btn-outline">View Work</a>
+      </div>
+    </div>
+
+    <!-- Avatar -->
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar">
+        <!--
+          TO ADD YOUR PHOTO:
+          Replace the <div class="avatar-bg"> block below with:
+          <img src="your-photo.jpg" alt="Saptarshi Mondal" class="avatar-img">
+        -->
+        <img src="photo.jpeg.jpeg" alt="Saptarshi Mondal" class="avatar-img">
+      </div>
+      <p class="avatar-upload-hint">yeah its me</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cards-grid">
+    <div class="card reveal">
+      <div class="card-tag">Research Internship</div>
+      <h3 class="card-title">Dept. of Plant Molecular Biology</h3>
+      <div class="card-date">Jun – Aug 2025 · University of Delhi South Campus</div>
+      <p class="card-body">
+        Studied the role of KAT1, KAT2, and KAT3 potassium channels in salinity tolerance via yeast complementation. 
+        Conducted sub-cellular localization experiments on a dual-specificity phosphatase gene using confocal microscopy. 
+        Gained hands-on skills in plasmid isolation and yeast transformation.
+      </p>
+    </div>
+    <div class="card reveal">
+      <div class="card-tag">Clinical Internship</div>
+      <h3 class="card-title">Red Cross Society — OT Observer</h3>
+      <div class="card-date">Aug 2024</div>
+      <p class="card-body">
+        Observed and assisted in Operation Theatre procedures with a focus on eye surgeries. 
+        Gained exposure to surgical techniques and pre/post-operative care in a real-world clinical environment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cards-grid">
+    <div class="card reveal">
+      <div class="card-tag">Entrepreneurship</div>
+      <h3 class="card-title">8CLAN</h3>
+      <div class="card-date">Jan 2024</div>
+      <p class="card-body">
+        Co-founded a print-on-demand business targeting Gen-Z culture, anime, and hip-hop aesthetics. 
+        Handled product design and market trend analysis. Built business networks by engaging with experienced 
+        professionals across forums and industry channels.
+      </p>
+    </div>
+    <div class="card reveal">
+      <div class="card-tag">AI × Healthcare · Hackathon</div>
+      <h3 class="card-title">AI Mental Health Chatbot</h3>
+      <div class="card-date">MEDHA Hackathon · Sep 2024</div>
+      <p class="card-body">
+        Built during a 36-hour biotechnology hackathon — an AI-powered mental health chatbot providing 
+        preliminary counseling, curated mental health resources, and emergency intervention suggestions.
+      </p>
+    </div>
+    <div class="card reveal">
+      <div class="card-tag">Pharmacy × Tech · Hackathon</div>
+      <h3 class="card-title">Smart Pharmacy Dispenser</h3>
+      <div class="card-date">CELESTA Hackathon · Mar 2024</div>
+      <p class="card-body">
+        Designed an efficient pharmacy product dispensary solution during a 24-hour biotechnology hackathon 
+        at CELESTA, LPU.
+      </p>
+    </div>
+    <div class="card reveal">
+      <div class="card-tag">Cell Biology Research</div>
+      <h3 class="card-title">Effect of various glutamine concentrations on the viability of BHK-21 cells</h3>
+      <div class="card-date">Feb 15, 2025</div>
+      <p class="card-body">
+        The project aims to assess cell viability at different glutamine concentrations. This project work will optimize the maximum glutamine concentration it can be used for proper growth.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRA-CURRICULAR ACTIVITIES -->
+<section id="activities">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Extra-Curricular Activities</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-date">Aug 2024</div>
+      <div class="timeline-title">Red Cross Society — NGO</div>
+      <div class="timeline-sub">Participated in ONE-INDIA '24 | LPU</div>
+      <p class="timeline-desc">Assisted in organizing and managing free health check-up camps, supporting patients and healthcare professionals.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Mar 2024</div>
+      <div class="timeline-title">CELESTA Hackathon</div>
+      <div class="timeline-sub">24-hour Biotechnology Hackathon</div>
+      <p class="timeline-desc">Created a solution for the efficient dispensary of pharmacy products.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2024</div>
+      <div class="timeline-title">MEDHA Hackathon</div>
+      <div class="timeline-sub">36-hour Biotechnology Hackathon</div>
+      <p class="timeline-desc">Designed an AI-powered mental health chatbot to provide preliminary counseling, mental health resources, and emergency intervention suggestions.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Feb 2024</div>
+      <div class="timeline-title">Workshop on Vaccine Technology</div>
+      <div class="timeline-sub">IIT Ropar | EDUFABRICA</div>
+      <p class="timeline-desc">Completed a 2-day offline workshop at The Indian Institute of Technology Ropar, gaining hands-on experience and knowledge on the overview of vaccine production.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Jan 2025</div>
+      <div class="timeline-title">Workshop on Micro-fabrication and Biosensor: Advances in Diagnostics</div>
+      <div class="timeline-sub">IIT Jammu</div>
+      <p class="timeline-desc">Completed a 2-day offline workshop at The Indian Institute of Technology Jammu, with hands-on sessions on real-world applications, exploring innovative technologies like AI in healthcare, and connecting with experts in the field.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PATENTS -->
+<section id="patents">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Patents & Publications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cards-grid">
+    <div class="card patent-card reveal">
+      <div class="card-tag">Published Patent</div>
+      <h3 class="card-title">Vertigo Control Mask</h3>
+      <div class="card-date">Aug 2024 · App. No. 202311084034</div>
+      <p class="card-body">
+        A wearable device designed to suppress motion sickness symptoms by stimulating olfactory nerves with 
+        a personalized scent profile — tricking the brain into comfort during travel. Led the product design phase.
+      </p>
+      <a
+        href="https://iprsearch.ipindia.gov.in/PublicSearch/PublicationSearch/ApplicationNumber"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="patent-link-btn"
+        title="Application No. 202311084034"
+      >
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Patent · 202311084034
+      </a>
+    </div>
+    <div class="card patent-card reveal">
+      <div class="card-tag">Published Patent</div>
+      <h3 class="card-title">Sea Surface Debris Cleaner</h3>
+      <div class="card-date">Jan 2024 · App. No. 202411010891</div>
+      <p class="card-body">
+        A robotics-integrated solution targeting floating ocean debris — plastics, microplastic waste, and 
+        wreckage — aligned with UN SDG goals. Served as main developer, model manager, and design team lead.
+        Developed strong research and technical writing skills through this project.
+      </p>
+      <a
+        href="https://iprsearch.ipindia.gov.in/PublicSearch/PublicationSearch/ApplicationNumber"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="patent-link-btn"
+        title="Application No. 202411010891"
+      >
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Patent · 202411010891
+      </a>
+    </div>
+    <div class="card patent-card reveal">
+      <div class="card-tag">Biotech × Engineering</div>
+      <h3 class="card-title">Portable Incubator</h3>
+      <div class="card-date">Electrical Engineering & Biotechnology</div>
+      <p class="card-body">
+        Designed and built a compact, portable replacement for traditional industrial incubators. 
+        Features precise temperature control and a user-friendly form factor, making it accessible 
+        for field and small-scale biological applications.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-date">Jul 2023 – Present</div>
+      <div class="timeline-title">B.Tech in Biotechnology</div>
+      <div class="timeline-sub">Lovely Professional University · Jalandhar, Punjab</div>
+      <span class="timeline-score">CGPA: 7.4 (Sem 1–4)</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Jun 2020 – Mar 2022</div>
+      <div class="timeline-title">12th — Science (PCMB)</div>
+      <div class="timeline-sub">Techno India Group of Public School · Balurghat</div>
+      <span class="timeline-score">85%</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Mar 2020</div>
+      <div class="timeline-title">10th — Science</div>
+      <div class="timeline-sub">The Green View English Academy · Balurghat</div>
+      <span class="timeline-score">71%</span>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div style="margin-top: 4rem;">
+    <div class="section-header reveal" style="margin-bottom: 2rem;">
+      <span class="section-num" style="font-size:0.7rem;">CERTS</span>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700;">Certifications</h3>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-item"><span class="skill-dot"></span>Generative AI: Prompt Engineering — IBM (Jan 2025)</div>
+      <div class="skill-item"><span class="skill-dot"></span>BIO101: Molecular & Cellular Biology — Saylor Academy (May 2024)</div>
+      <div class="skill-item"><span class="skill-dot"></span>PRDV221: Introduction to Management — Saylor Academy (Sep 2023)</div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div style="margin-top: 3rem;">
+    <div class="section-header reveal" style="margin-bottom: 2rem;">
+      <span class="section-num" style="font-size:0.7rem;">SKILLS</span>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700;">Technical Skills</h3>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-item"><span class="skill-dot"></span>Molecular Biology Lab Techniques</div>
+      <div class="skill-item"><span class="skill-dot"></span>Yeast Transformation & Complementation</div>
+      <div class="skill-item"><span class="skill-dot"></span>Confocal Microscopy</div>
+      <div class="skill-item"><span class="skill-dot"></span>Plasmid Isolation</div>
+      <div class="skill-item"><span class="skill-dot"></span>Python</div>
+      <div class="skill-item"><span class="skill-dot"></span>C++</div>
+      <div class="skill-item"><span class="skill-dot"></span>Frontend UI/UX Design</div>
+      <div class="skill-item"><span class="skill-dot"></span>Microsoft Word</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner reveal">
+    <p style="color: var(--muted); font-size:0.9rem; line-height:1.8; margin-bottom:0.5rem;">
+      Open to research collaborations, internship opportunities, and interesting conversations about biotech and innovation.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:mondalsaptarshi54@gmail.com" class="contact-link">
+        <div class="contact-icon">✉</div>
+        <div>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-val">mondalsaptarshi54@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+918695412776" class="contact-link">
+        <div class="contact-icon">📞</div>
+        <div>
+          <span class="contact-link-label">Phone</span>
+          <span class="contact-link-val">+91 8695412776</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/saptarshimondal54" target="_blank" class="contact-link">
+        <div class="contact-icon">in</div>
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-val">linkedin.com/in/saptarshimondal54</span>
+        </div>
+      </a>
+      <div class="contact-link" style="cursor:default;">
+        <div class="contact-icon">📍</div>
+        <div>
+          <span class="contact-link-label">Location</span>
+          <span class="contact-link-val">Balurghat, West Bengal, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built and designed by <span>Saptarshi Mondal</span> · <span id="footer-year"></span>
+</footer>
+
+<script>
+  // Dynamic footer year
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger cards in grid
+  document.querySelectorAll('.cards-grid .reveal, .skills-grid .reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+  });
+</script>
+</body>
+</html>
